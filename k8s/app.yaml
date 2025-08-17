@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecs-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ecs-app
+  template:
+    metadata:
+      labels:
+        app: ecs-app
+    spec:
+      containers:
+        - name: ecs-app
+          image: soundararajang/ecs-app 
+          ports:
+            - containerPort: 9999
+          env:
+            - name: MONGO_URL
+              value: "mongodb://mongodb:27017"
+            - name: REDIS_HOST
+              value: "redis"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecs-service
+spec:
+  selector:
+    app: ecs-app
+  ports:
+    - port: 80
+      targetPort: 9999
+  type: ClusterIP
+
