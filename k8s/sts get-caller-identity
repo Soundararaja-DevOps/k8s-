@@ -1,0 +1,34 @@
+{
+    "nodegroup": {
+        "nodegroupName": "my-node-group",
+        "nodegroupArn": "arn:aws:eks:ap-south-1:336790628383:nodegroup/my-eks-cluster/my-node-group/12cc5f69-5f6c-dfb6-c7c6-91e76f3da9d4",
+        "clusterName": "my-eks-cluster",
+        "version": "1.33",
+        "releaseVersion": "1.33.3-20250813",
+        "createdAt": "2025-08-19T01:45:41.982000+05:30",
+        "modifiedAt": "2025-08-19T01:45:41.982000+05:30",
+        "status": "CREATING",
+        "capacityType": "ON_DEMAND",
+        "scalingConfig": {
+            "minSize": 2,
+            "maxSize": 2,
+            "desiredSize": 2
+        },
+        "instanceTypes": [
+            "t2.small"
+        ],
+        "subnets": [
+            "subnet-0e3e8e65b35992ba0"
+        ],
+        "amiType": "AL2023_x86_64_STANDARD",
+        "nodeRole": "arn:aws:iam::336790628383:role/EKSNodeRole",
+        "diskSize": 20,
+        "health": {
+            "issues": []
+        },
+        "updateConfig": {
+            "maxUnavailable": 1
+        },
+        "tags": {}
+    }
+}

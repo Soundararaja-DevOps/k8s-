@@ -19,7 +19,7 @@ spec:
             - containerPort: 9999
           env:
             - name: MONGO_URL
-              value: "mongodb://mongodb:27017"
+              value: "mongodb://mongodb:27017/db"
             - name: REDIS_HOST
               value: "redis"
 ---
@@ -33,5 +33,5 @@ spec:
   ports:
     - port: 80
       targetPort: 9999
-  type: ClusterIP
+  type: NodePort 
 
